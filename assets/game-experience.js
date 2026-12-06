@@ -1,7 +1,5 @@
 /* Oyunların ortak kısa anlatımı ve sonuçtan sonraki gezinme. */
 (function () {
-  const names = ['Harfle','Baklava','Bağla','Kesme','Tilkile','Arala','Şehirle','Harf500'];
-  const paths = ['harfle','baklava','bagla','kesme','tilkile','arala','sehirle','harf500'];
   const title = document.querySelector('#tp-splash .tp-name');
   const game = title && title.textContent.trim();
   const configs = {
@@ -66,10 +64,9 @@
     .tp-help-details { margin:12px 0; text-align:left; }
     .tp-help-details > summary { cursor:pointer; padding:10px 0; font:600 13px system-ui; }
     .tp-quick-start { display:block; width:100%; min-height:46px; margin-top:14px; border:0; border-radius:24px; background:#202124; color:#fff; font:700 15px system-ui; cursor:pointer; }
-    .tp-next { margin-top:18px; padding-top:16px; border-top:1px solid rgba(127,127,127,.25); text-align:center; font:14px/1.5 system-ui; }
+    .tp-next { margin-top:10px; padding-top:10px; border-top:1px solid rgba(127,127,127,.25); text-align:center; font:14px/1.5 system-ui; }
     .tp-next[hidden] { display:none !important; }
-    .tp-next a { display:block; color:inherit; margin:9px 0; padding:10px; border-radius:20px; text-decoration:none; }
-    .tp-next a:last-child { background:#202124; color:#fff; }
+    .tp-next a { display:block; margin:0; padding:9px 10px; border-radius:20px; text-decoration:none; font-weight:600; background:#202124; color:#fff; }
     @media(prefers-reduced-motion:no-preference) { .tp-swap-demo { animation:tp-swap 2s ease-in-out 2; } @keyframes tp-swap { 50% { transform:rotateY(180deg); } } }
   `;
   document.head.appendChild(style);
@@ -150,10 +147,12 @@
     const open=visibleDialogs().length>0;
     if(open&&!scrollLock){
       const body=document.body,html=document.documentElement;
-      scrollLock={x:window.scrollX,y:window.scrollY,body:saveStyles(body,['position','top','left','width','overflow']),html:saveStyles(html,['overflow','scroll-behavior'])};
+      scrollLock={x:window.scrollX,y:window.scrollY,body:saveStyles(body,['position','top','left','right','width','overflow']),html:saveStyles(html,['overflow','scroll-behavior'])};
       body.style.setProperty('position','fixed','important');
       body.style.setProperty('top',-scrollLock.y+'px','important');
       body.style.setProperty('left',-scrollLock.x+'px','important');
+      // Sağ kenar da sabitlenir; max-width'li ve margin:auto ile ortalanan gövdeler (Tilkile) sola kaymaz.
+      body.style.setProperty('right',scrollLock.x+'px','important');
       body.style.setProperty('width','100%','important');
       body.style.setProperty('overflow','hidden','important');
       html.style.setProperty('overflow','hidden','important');
@@ -197,16 +196,9 @@
     (hosts[game]||[]).forEach(selector=>{
       const host=document.querySelector(selector);if(!host)return;
       let section=host.querySelector('.tp-next');
-      if(!section) {section=document.createElement('section');section.className='tp-next';section.innerHTML='<span></span><a href="/">Bugünkü oyunlara dön</a><a class="tp-next-game"></a>';host.append(section);}
+      // Oyun bitince yalnızca anasayfaya dönüş bağlantısı gösterilir.
+      if(!section) {section=document.createElement('section');section.className='tp-next';section.innerHTML='<a href="/">Ana sayfaya dön</a>';host.append(section);}
       const hidden=current!=='completed';if(section.hidden!==hidden)section.hidden=hidden;
-      if(hidden)return;
-      const next=names.find(n=>n!==game&&progress[n]!=='completed');
-      const message=next?'Bugün bir bulmaca daha?':'Harika, bugünkü sekiz oyunu tamamladın!';
-      if(section.firstChild.textContent!==message)section.firstChild.textContent=message;
-      const link=section.querySelector('.tp-next-game');
-      link.hidden=false;
-      if(!next) { link.textContent='Arşivden oyna'; link.setAttribute('href','/'+(game==='Şehirle'?'harfle':paths[names.indexOf(game)])+'/#arsiv'); }
-      if(next) { const label=next+' · '+(progress[next]==='started'?'Devam Et':'Oyna');if(link.textContent!==label)link.textContent=label;const href='/'+paths[names.indexOf(next)]+'/';if(link.getAttribute('href')!==href)link.setAttribute('href',href); }
     });
   }
   let queued=false;

@@ -1,6 +1,12 @@
 import {seed} from './crypto.mjs';
 export const GAMES=['harfle','harf500','baklava','bagla','kesme','tilkile','arala','sehirle'];
 const day=s=>Date.parse(s+'T00:00:00Z')/864e5;
+// Bağla'nın 1. bulmacası bu gün sorulur; arşiv de bu günden başlar.
+export const BAGLA_START='2026-12-06';
+// Diğer oyunlarda sunucunun kabul ettiği en eski gün. İstemci arşivleri
+// 1 Kasım 2026'dan itibaren listeler; yarım kalmış eski kayıtlar bozulmasın diye
+// sunucu sınırı geriye dönük korunur.
+export const ARCHIVE_START='2026-10-01';
 const alphabet='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 export const upper=s=>s.toLocaleUpperCase('tr-TR');
 export const lower=s=>s.toLocaleLowerCase('tr-TR');
@@ -94,7 +100,7 @@ export function play(session,data,key,cutover){
     return {...v,words:words.map(w=>v.done?w:[...w].map(c=>guessed.includes(c)?c:'_').join('')),guessed,absent,wrong,status:v.done?(v.win?'won':'lost'):'playing'};
   }
   if(game==='bagla'){
-    const n=d-day('2026-10-03'),p=data.bagla[n];if(!p)throw new Error('PUZZLE_UNAVAILABLE');
+    const n=d-day(BAGLA_START),p=data.bagla[n];if(!p)throw new Error('PUZZLE_UNAVAILABLE');
     const solved=[],history=[],attempts=[];let errors=0;
     const all=p.gruplar.flatMap(g=>g.kelimeler);
     let last=null;

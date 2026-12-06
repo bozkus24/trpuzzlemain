@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {seal,unseal} from './crypto.mjs';
-import {GAMES,play} from './engines.mjs';
+import {GAMES,play,BAGLA_START,ARCHIVE_START} from './engines.mjs';
 const limits={harfle:6,harf500:8,tilkile:29,bagla:8,baklava:60,arala:15,sehirle:13,kesme:1};
 const dateKey=d=>new Date(d.getTime()+10800000).toISOString().slice(0,10);
 function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;}
@@ -9,7 +9,7 @@ export function createService({data,key,cutover,clock=()=>new Date()}){
   ensure(validDate(cutover),'SERVER_NOT_CONFIGURED');
   function validateSession(s){
     ensure(s&&s.v===1&&GAMES.includes(s.game)&&['daily','archive','practice'].includes(s.mode)&&validDate(s.date),'INVALID_SESSION');
-    ensure(s.date>=(s.game==='bagla'?'2026-10-03':'2026-10-01')&&s.date<=dateKey(clock()),'PUZZLE_UNAVAILABLE');
+    ensure(s.date>=(s.game==='bagla'?BAGLA_START:ARCHIVE_START)&&s.date<=dateKey(clock()),'PUZZLE_UNAVAILABLE');
     ensure(Array.isArray(s.moves)&&s.moves.length<=limits[s.game],'INVALID_SESSION');
     ensure(s.game!=='harf500'||['kolay','standart','zor'].includes(s.level),'INVALID_SESSION');
     ensure(s.cutover===cutover,'INVALID_SESSION');
