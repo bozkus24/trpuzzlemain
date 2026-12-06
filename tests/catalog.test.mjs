@@ -12,7 +12,7 @@ local('Encrypted production catalog: 16 Bağla puzzles, four distinct groups of 
  assert.equal(data.bagla.length,16);for(const p of data.bagla){assert.equal(p.gruplar.length,4);assert.equal(new Set(p.gruplar.flatMap(g=>g.kelimeler)).size,16);for(const g of p.gruplar){assert.equal(g.kelimeler.length,4);assert.ok(g.tema.trim());assert.ok(g.kelimeler.every(w=>w===w.toLocaleUpperCase('tr')));}}
 });
 local('All 8 real catalogs start and resume without plaintext hidden answers',()=>{
- const svc=createService({data,key,cutover:'2026-10-03',clock:()=>new Date('2026-10-03T12:00:00Z')});
+ const svc=createService({data,key,cutover:'2026-10-03',clock:()=>new Date('2026-12-06T12:00:00Z')});
  for(const game of ['harfle','harf500','baklava','bagla','kesme','tilkile','arala','sehirle']){const r=svc({action:'start',game});assert.equal('answer' in r.view,false,game);assert.equal('solution' in r.view,false,game);assert.deepEqual(svc({action:'resume',token:r.token}).view,r.view);}
 });
 local('Harfle archive and all Harf500 level archives retain historical daily words',()=>{
@@ -39,12 +39,12 @@ local('Kesme merge preserves 500 daily/300 practice silhouettes and their hole-a
  for(let i=0;i<20;i++){const r=svc({action:'start',game:'kesme',mode:'practice'});assert.ok(k.practice.some(s=>s.id===r.view.shape.id));}
 });
 
-local('All archive boundaries start October 1 except Bağla October 3',()=>{
- const svc=createService({data,key,cutover:'2026-10-03',clock:()=>new Date('2026-10-03T12:00:00Z')});
+local('Server archive boundaries: October 1, Bağla restarts December 6',()=>{
+ const svc=createService({data,key,cutover:'2026-10-03',clock:()=>new Date('2026-12-06T12:00:00Z')});
  for(const game of ['harfle','harf500','baklava','kesme','tilkile','arala','sehirle']){
   assert.throws(()=>svc({action:'start',game,mode:'archive',date:'2026-09-30'}),/PUZZLE_UNAVAILABLE/);
   assert.equal(svc({action:'start',game,mode:'archive',date:'2026-10-01'}).view.date,'2026-10-01');
  }
- assert.throws(()=>svc({action:'start',game:'bagla',mode:'archive',date:'2026-10-02'}),/PUZZLE_UNAVAILABLE/);
- assert.equal(svc({action:'start',game:'bagla',mode:'archive',date:'2026-10-03'}).view.date,'2026-10-03');
+ assert.throws(()=>svc({action:'start',game:'bagla',mode:'archive',date:'2026-12-05'}),/PUZZLE_UNAVAILABLE/);
+ assert.equal(svc({action:'start',game:'bagla'}).view.date,'2026-12-06');
 });
