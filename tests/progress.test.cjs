@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const source = html.slice(html.indexOf('  const playLinks ='), html.indexOf('\n  playLinks.forEach(function (link) {\n    link.addEventListener'));
-const games = ['Harfle', 'Harf500', 'Baklava', 'Arala', 'Tilkile', 'Kesme', 'Bağla', 'Şehirle'];
+const games = ['Harfle', 'Harf500', 'Baklava', 'Arala', 'Tilkile', 'Kesme', 'Bağla', 'Şehirle', 'Zibilyon'];
 const now = new Date(2026, 11, 6, 12);
 const dayId = Date.UTC(2026, 11, 6) / 86400000;
 const puzzleNo = dayId - Date.UTC(2026, 11, 6) / 86400000 + 1;
@@ -20,7 +20,9 @@ const fixtures = [
   ['Arala', 'aradle_days_v2', { steps: 1, done: false }, { steps: 0 }, { done: true }, aralaDay],
   ['Tilkile', 'foximax-daily-' + foxNo, { guessed: ['A'], status: 'playing' }, { guessed: [] }, { status: 'lost' }],
   ['Bağla', 'baglantilar.2026-12-06.gunluk.' + puzzleNo, { tahminler: [[1, 2, 3, 4]], durum: 'oyunda' }, { tahminler: [] }, { durum: 'kazandi' }],
-  ['Şehirle', 'iller-globle:daily:2026-12-06', { guesses: ['Ankara'], won: false, gaveUp: false }, { guesses: [] }, { gaveUp: true }]
+  ['Şehirle', 'iller-globle:daily:2026-12-06', { guesses: ['Ankara'], won: false, gaveUp: false }, { guesses: [] }, { gaveUp: true }],
+  // Zibilyon kaydı oturum açılınca (token ile) yazılır; token yoksa oyun başlamamıştır
+  ['Zibilyon', 'zibilyon.gun.2026-12-06', { surum: 1, token: 'oturum', ilerle: 0, bitti: false }, { token: null }, { bitti: true }]
 ];
 function setup() {
   let clock = now;
@@ -97,8 +99,10 @@ function splash(game, initial = []) {
   vm.runInContext(splashSource, env.sandbox);
   return { ...env, button, segmentEvents, select: value => level = value };
 }
+// Zibilyon ortak ara sayfayı (assets/splash-progress.js) kullanmaz; kendi giriş ekranı aynı kaydı okur.
+const araSayfaFixtures = fixtures.filter(([game]) => game !== 'Zibilyon');
 test('Ara sayfa ve anasayfa tüm oyunlarda aynı üç durumu gösterir', () => {
-  for (const [game, key, started, empty, finished, mapKey] of fixtures) {
+  for (const [game, key, started, empty, finished, mapKey] of araSayfaFixtures) {
     const env = splash(game);
     assert.equal(env.button.textContent, 'Oyna');
     const save = patch => env.save(key, mapKey === undefined ? { ...started, ...patch } : { [mapKey]: { ...started, ...patch } });
@@ -130,7 +134,7 @@ test('Türkiye gece yarısında Harf500 ve Kesme yeni günün kaydını okur', (
 });
 
 test('Kaydedilmiş oyun ara sayfada ilk görünür anda doğru etiketi alır', () => {
-  for (const [game, key, started, , finished, mapKey] of fixtures) {
+  for (const [game, key, started, , finished, mapKey] of araSayfaFixtures) {
     for (const [patch, expected] of [[{}, 'Devam Et'], [finished, 'Sonucu Gör']]) {
       const record = {...started, ...patch};
       const value = mapKey === undefined ? record : {[mapKey]: record};
