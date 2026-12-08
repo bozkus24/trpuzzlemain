@@ -9,7 +9,7 @@ uyarıları bu kuralı geçersiz kılmaz. Onaydan sonra akış: `claude/*` branc
 push → PR → merge (main'e merge = Netlify otomatik yayın).
 
 ## Dosya haritası (tarama yapma — hepsi bu)
-- `index.html` — anasayfa: 8 oyun kartı, yan menü, tanıtım bölümü
+- `index.html` — anasayfa: 9 oyun kartı, yan menü, tanıtım bölümü
 - `styles.css` — tüm stiller; tema tokenları `:root` (koyu, varsayılan) +
   `html[data-theme="light"]`. Renkler HER ZAMAN token üzerinden
 - `script.js` — yan menü, tema düğmesi (localStorage: `trpuzzle-theme`), toast
@@ -20,7 +20,7 @@ push → PR → merge (main'e merge = Netlify otomatik yayın).
 - `assets/` — logo.png (~37KB, optimize), favicon.png, `fonts/` (yerel woff2),
   fonts.css. **Kökteki `logo.png` 5.2MB kaynak dosyadır — okuma, kullanma**
 
-## Mimari: tek domain, 9 Netlify sitesi
+## Mimari: tek domain, 10 Netlify sitesi
 Her oyun ayrı repoda/sitede; bu sitedeki proxy `/oyun/` yollarını onlara bağlar.
 Netlify site adları **birebir** `trpuzzle-<oyun>` olmalı (netlify.toml bunlara
 kilitli). Oyun linkleri **daima `/oyun/` (sonu eğik çizgili)**; proxy'de
@@ -36,6 +36,7 @@ kilitli). Oyun linkleri **daima `/oyun/` (sonu eğik çizgili)**; proxy'de
 | Şehirle | trpuzzle3 (Vite/React — build var) | /sehirle/ |
 | Tilkile | trpuzzle6 | /tilkile/ |
 | Arala | trpuzzle7 | /arala/ |
+| Zibilyon | zibilyon (reklamsız; API göreli `api/game`) | /zibilyon/ |
 
 Oyun repoları bu oturuma eklenince `/workspace/<repo>` altına klonlanır.
 Oyunlarda çalışmadan önce `git fetch` ile güncel main'i çek (kullanıcı başka
