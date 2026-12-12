@@ -33,7 +33,7 @@ window.gtag('set', 'url_passthrough', false);
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TrPuzzle">
   <meta property="og:title" content="TrPuzzle - Günlük Türkçe Bulmacalar">
-  <meta property="og:description" content="Harfle, Harf500, Baklava, Bağla, Kesme, Şehirle, Tilkile, Arala ve Zibilyon: dokuz günlük Türkçe oyun tek sayfada.">
+  <meta property="og:description" content="Harfle, Harf500, Baklava, Bağla, Kesme, Şehirle, Tilkile ve Arala: sekiz günlük Türkçe bulmaca oyunu tek sayfada.">
   <meta property="og:url" content="https://trpuzzle.com/">
   <meta property="og:image" content="https://trpuzzle.com/og.png">
   <meta property="og:image:width" content="256">
@@ -403,7 +403,7 @@ main {
 .tracker-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; }
 .tracker-title { font-size:13px; font-weight:600; color:var(--ink); }
 .tracker-count { font-size:12px; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
-.tracker-games { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:9px; }
+.tracker-games { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:9px; }
 .tracker-game { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:1; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--acc-lite); text-decoration:none; transition:background .15s,border-color .15s; }
 .tracker-icon { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; width:var(--tracker-icon-size,68%); height:var(--tracker-icon-size,68%); opacity:.72; filter:grayscale(.75); }
 /* SVG iç boşlukları ve logoların biçimleri için görsel boyut dengelemesi. */
@@ -415,7 +415,6 @@ main {
 .tracker-game[data-game="Kesme"] { --tracker-icon-size:76%; }
 .tracker-game[data-game="Bağla"] { --tracker-icon-size:56%; }
 .tracker-game[data-game="Şehirle"] { --tracker-icon-size:82%; }
-.tracker-game[data-game="Zibilyon"] { --tracker-icon-size:66%; }
 .tracker-icon svg,.tracker-icon img,.tracker-icon .card-logo { display:block; width:100%; height:100%; object-fit:contain; object-position:center; margin:0; }
 .tracker-game[data-state="started"],.tracker-game[data-state="completed"] { background:color-mix(in srgb,var(--acc-lite) 10%,var(--surface)); border-color:color-mix(in srgb,var(--acc-lite) 40%,var(--line)); }
 .tracker-game[data-state="started"] .tracker-icon,.tracker-game[data-state="completed"] .tracker-icon { opacity:1; filter:none; }
@@ -432,7 +431,7 @@ main {
 .tracker-bar { height:3px; margin-top:15px; border-radius:3px; background:var(--line); overflow:hidden; }
 .tracker-bar-fill { height:100%; width:0; background:var(--gold); border-radius:inherit; }
 @media(max-width:480px) {
-  .tracker-games { grid-template-columns:repeat(9,minmax(0,1fr)); gap:clamp(3px,1.2vw,6px); }
+  .tracker-games { grid-template-columns:repeat(8,minmax(0,1fr)); gap:clamp(3px,1.2vw,6px); }
   .tracker-game { border-radius:10px; }
   .tracker-mark { width:15px; height:15px; }
 }
@@ -862,18 +861,6 @@ main {
           <a href="/bagla/#arsiv">Bağla Arşivi</a>
         </div>
       </details>
-      <details class="drawer-item">
-        <summary class="drawer-row">
-          <a class="drawer-main" href="/zibilyon/">
-            <span class="drawer-ico" style="--ico-size:32px;color:#2f3d6b"><svg viewBox="0 1 16 14" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="1" fill="#1d1f24"/><rect x="3" y="3" width="2" height="1" fill="#1d1f24"/><rect x="5" y="3" width="6" height="1" fill="#e0a526"/><rect x="11" y="3" width="2" height="1" fill="#1d1f24"/><rect x="2" y="4" width="1" height="1" fill="#1d1f24"/><rect x="3" y="4" width="3" height="1" fill="#e0a526"/><rect x="6" y="4" width="4" height="1" fill="#1d1f24"/><rect x="10" y="4" width="2" height="1" fill="#e0a526"/><rect x="12" y="4" width="1" height="1" fill="#a8740f"/><rect x="13" y="4" width="1" height="1" fill="#1d1f24"/><rect x="2" y="5" width="1" height="1" fill="#1d1f24"/><rect x="3" y="5" width="1" height="1" fill="#e0a526"/><rect x="4" y="5" width="1" height="1" fill="#ffe27a"/><rect x="5" y="5" width="1" height="1" fill="#1d1f24"/><rect x="6" y="5" width="3" height="1" fill="#ffe27a"/><rect x="9" y="5" width="1" height="1" fill="#ffffff"/><rect x="10" y="5" width="1" height="1" fill="#1d1f24"/><rect x="11" y="5" width="1" height="1" fill="#e0a526"/><rect x="12" y="5" width="1" height="1" fill="#a8740f"/><rect x="13" y="5" width="1" height="1" fill="#1d1f24"/><rect x="1" y="6" width="1" height="1" fill="#1d1f24"/><rect x="2" y="6" width="1" height="1" fill="#e0a526"/><rect x="3" y="6" width="1" height="1" fill="#ffe27a"/><rect x="4" y="6" width="1" height="1" fill="#e0a526"/><rect x="5" y="6" width="1" height="1" fill="#1d1f24"/><rect x="6" y="6" width="4" height="1" fill="#ffe27a"/><rect x="10" y="6" width="1" height="1" fill="#1d1f24"/><rect x="11" y="6" width="2" height="1" fill="#e0a526"/><rect x="13" y="6" width="1" height="1" fill="#a8740f"/><rect x="14" y="6" width="1" height="1" fill="#1d1f24"/><rect x="1" y="7" width="1" height="1" fill="#1d1f24"/><rect x="2" y="7" width="1" height="1" fill="#e0a526"/><rect x="3" y="7" width="1" height="1" fill="#ffe27a"/><rect x="4" y="7" width="1" height="1" fill="#e0a526"/><rect x="5" y="7" width="1" height="1" fill="#1d1f24"/><rect x="6" y="7" width="4" height="1" fill="#ffe27a"/><rect x="10" y="7" width="1" height="1" fill="#1d1f24"/><rect x="11" y="7" width="2" height="1" fill="#e0a526"/><rect x="13" y="7" width="1" height="1" fill="#a8740f"/><rect x="14" y="7" width="1" height="1" fill="#1d1f24"/><rect x="1" y="8" width="1" height="1" fill="#1d1f24"/><rect x="2" y="8" width="4" height="1" fill="#e0a526"/><rect x="6" y="8" width="4" height="1" fill="#1d1f24"/><rect x="10" y="8" width="3" height="1" fill="#e0a526"/><rect x="13" y="8" width="1" height="1" fill="#a8740f"/><rect x="14" y="8" width="1" height="1" fill="#1d1f24"/><rect x="1" y="9" width="1" height="1" fill="#1d1f24"/><rect x="2" y="9" width="11" height="1" fill="#e0a526"/><rect x="13" y="9" width="1" height="1" fill="#a8740f"/><rect x="14" y="9" width="1" height="1" fill="#1d1f24"/><rect x="0" y="10" width="16" height="1" fill="#1d1f24"/><rect x="0" y="11" width="1" height="1" fill="#1d1f24"/><rect x="1" y="11" width="14" height="1" fill="#a8740f"/><rect x="15" y="11" width="1" height="1" fill="#1d1f24"/><rect x="1" y="12" width="14" height="1" fill="#1d1f24"/></svg></span>
-            <span class="drawer-name">Zibilyon</span>
-          </a>
-          <span class="drawer-toggle" aria-label="Zibilyon bağlantıları"><svg class="drawer-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-        </summary>
-        <div class="drawer-sub">
-          <a href="/zibilyon/#arsiv">Zibilyon Arşivi</a>
-        </div>
-      </details>
       <a class="drawer-row drawer-solo" href="/sehirle/">
           <span class="drawer-ico" style="--ico-size:36px;color:#a8479a"><svg viewBox="-60 -60 1144 1144"><g transform="translate(0,1024) scale(0.1,-0.1)"><path d="M584 7359 c-28 -32 -51 -41 -123 -49 -62 -8 -68 -11 -106 -54 -25
 -29 -48 -46 -62 -46 -33 0 -82 -58 -68 -80 3 -5 37 -28 75 -50 l70 -41 0 -65
@@ -1004,12 +991,12 @@ c0 -41 -6 -73 -15 -88 -19 -28 -100 -82 -139 -92 l-29 -7 7 -83 c8 -101 3
   <main>
     <p class="page-eyebrow">Günlük Türkçe bulmacalar</p>
     <h1 class="page-title">Bugün hangisiyle başlıyorsun?</h1>
-    <p class="page-subtitle">Dokuz oyun, her gün yeni bulmacalarla burada. Kahveni al, rahat bir köşe bul.</p>
+    <p class="page-subtitle">Sekiz oyun, her gün yeni bulmacalarla burada. Kahveni al, rahat bir köşe bul.</p>
 
     <section class="daily-tracker" aria-label="Günlük oyun takibi">
       <div class="tracker-heading">
         <h2 class="tracker-title">Bugünkü ilerlemen</h2>
-        <span class="tracker-count" id="trackerCount" aria-live="polite">0/9 tamamlandı</span>
+        <span class="tracker-count" id="trackerCount" aria-live="polite">0/8 tamamlandı</span>
       </div>
       <nav class="tracker-games" id="trackerGames" aria-label="Oyun ilerlemelerin"></nav>
       <div class="tracker-bar" aria-hidden="true"><div class="tracker-bar-fill" id="trackerFill"></div></div>
@@ -1230,27 +1217,13 @@ c0 -41 -6 -73 -15 -88 -19 -28 -100 -82 -139 -92 l-29 -7 7 -83 c8 -101 3
         </div>
         </div>
       </article>
-    <!-- ═══ ZİBİLYON ═══ -->
-      <article class="game-card" style="--acc-dark:#7f8fc0; --acc-lite:#2f3d6b">
-        <div class="card-top">
-          <div class="card-icon" style="--ico-size:72px"><svg viewBox="0 1 16 14" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="1" fill="#1d1f24"/><rect x="3" y="3" width="2" height="1" fill="#1d1f24"/><rect x="5" y="3" width="6" height="1" fill="#e0a526"/><rect x="11" y="3" width="2" height="1" fill="#1d1f24"/><rect x="2" y="4" width="1" height="1" fill="#1d1f24"/><rect x="3" y="4" width="3" height="1" fill="#e0a526"/><rect x="6" y="4" width="4" height="1" fill="#1d1f24"/><rect x="10" y="4" width="2" height="1" fill="#e0a526"/><rect x="12" y="4" width="1" height="1" fill="#a8740f"/><rect x="13" y="4" width="1" height="1" fill="#1d1f24"/><rect x="2" y="5" width="1" height="1" fill="#1d1f24"/><rect x="3" y="5" width="1" height="1" fill="#e0a526"/><rect x="4" y="5" width="1" height="1" fill="#ffe27a"/><rect x="5" y="5" width="1" height="1" fill="#1d1f24"/><rect x="6" y="5" width="3" height="1" fill="#ffe27a"/><rect x="9" y="5" width="1" height="1" fill="#ffffff"/><rect x="10" y="5" width="1" height="1" fill="#1d1f24"/><rect x="11" y="5" width="1" height="1" fill="#e0a526"/><rect x="12" y="5" width="1" height="1" fill="#a8740f"/><rect x="13" y="5" width="1" height="1" fill="#1d1f24"/><rect x="1" y="6" width="1" height="1" fill="#1d1f24"/><rect x="2" y="6" width="1" height="1" fill="#e0a526"/><rect x="3" y="6" width="1" height="1" fill="#ffe27a"/><rect x="4" y="6" width="1" height="1" fill="#e0a526"/><rect x="5" y="6" width="1" height="1" fill="#1d1f24"/><rect x="6" y="6" width="4" height="1" fill="#ffe27a"/><rect x="10" y="6" width="1" height="1" fill="#1d1f24"/><rect x="11" y="6" width="2" height="1" fill="#e0a526"/><rect x="13" y="6" width="1" height="1" fill="#a8740f"/><rect x="14" y="6" width="1" height="1" fill="#1d1f24"/><rect x="1" y="7" width="1" height="1" fill="#1d1f24"/><rect x="2" y="7" width="1" height="1" fill="#e0a526"/><rect x="3" y="7" width="1" height="1" fill="#ffe27a"/><rect x="4" y="7" width="1" height="1" fill="#e0a526"/><rect x="5" y="7" width="1" height="1" fill="#1d1f24"/><rect x="6" y="7" width="4" height="1" fill="#ffe27a"/><rect x="10" y="7" width="1" height="1" fill="#1d1f24"/><rect x="11" y="7" width="2" height="1" fill="#e0a526"/><rect x="13" y="7" width="1" height="1" fill="#a8740f"/><rect x="14" y="7" width="1" height="1" fill="#1d1f24"/><rect x="1" y="8" width="1" height="1" fill="#1d1f24"/><rect x="2" y="8" width="4" height="1" fill="#e0a526"/><rect x="6" y="8" width="4" height="1" fill="#1d1f24"/><rect x="10" y="8" width="3" height="1" fill="#e0a526"/><rect x="13" y="8" width="1" height="1" fill="#a8740f"/><rect x="14" y="8" width="1" height="1" fill="#1d1f24"/><rect x="1" y="9" width="1" height="1" fill="#1d1f24"/><rect x="2" y="9" width="11" height="1" fill="#e0a526"/><rect x="13" y="9" width="1" height="1" fill="#a8740f"/><rect x="14" y="9" width="1" height="1" fill="#1d1f24"/><rect x="0" y="10" width="16" height="1" fill="#1d1f24"/><rect x="0" y="11" width="1" height="1" fill="#1d1f24"/><rect x="1" y="11" width="14" height="1" fill="#a8740f"/><rect x="15" y="11" width="1" height="1" fill="#1d1f24"/><rect x="1" y="12" width="14" height="1" fill="#1d1f24"/></svg></div>
-            <h2 class="card-name">Zibilyon</h2>
-          <p class="card-tagline">En nadir cevabı ver, derinlere kaz.</p>
-        </div>
-        <div class="card-bottom">
-          <div class="card-foot">
-          <a href="/zibilyon/" class="btn btn-play" data-game="Zibilyon" data-url="/zibilyon/">Oyna</a>
-          <a href="/zibilyon/#arsiv" class="btn btn-arsiv" aria-label="Zibilyon arşivi">Arşiv</a>
-        </div>
-        </div>
-      </article>
     </section>
 
     <!-- ======================= TANITIM ======================= -->
     <section class="about-band">
       <h2>Günlük Türkçe bulmaca durağın</h2>
       <p>
-        TrPuzzle, Türkçe için tasarlanmış <strong>dokuz günlük bulmaca oyununu</strong>
+        TrPuzzle, Türkçe için tasarlanmış <strong>sekiz günlük bulmaca oyununu</strong>
         tek adreste toplar. Oyunlar <strong>her gün Türkiye saatiyle 00.00'de</strong>
         yeni bulmacasıyla yenilenir. Günlük bulmaca herkeste aynıdır, sonucunu
         paylaşabilir ve arkadaşlarınla rekabet edebilirsin.
@@ -1366,7 +1339,7 @@ c0 -41 -6 -73 -15 -88 -19 -28 -100 -82 -139 -92 l-29 -7 7 -83 c8 -101 3
      data-url tanımlıysa oraya yönlendirir, değilse
      "çok yakında" mesajı gösterir. */
   const trackerGames = document.getElementById("trackerGames");
-  const trackerOrder = ["Harfle","Baklava","Bağla","Kesme","Tilkile","Arala","Şehirle","Harf500","Zibilyon"];
+  const trackerOrder = ["Harfle","Baklava","Bağla","Kesme","Tilkile","Arala","Şehirle","Harf500"];
   trackerOrder.forEach(function (name) {
     const card = Array.from(document.querySelectorAll(".game-card")).find(card => card.querySelector(".btn-play").dataset.game === name);
     const play = card.querySelector(".btn-play");
@@ -1443,8 +1416,6 @@ c0 -41 -6 -73 -15 -88 -19 -28 -100 -82 -139 -92 l-29 -7 7 -83 c8 -101 3
     const oldArala = readProgress("aradle_day_v1");
     const arala = readProgress("aradle_days_v2")[aralaDay] ||
       (oldArala.day === aralaDay ? oldArala : {});
-    // Zibilyon günlük kaydı (Türkiye tarihi); oyun açılınca yazılır, son soruda bitti olur.
-    const zibilyon = readProgress("zibilyon.gun." + date);
 
     const started = {
       Harfle: hasGuesses(harfle.guesses) && !harfle.done && !harfle.win,
@@ -1456,8 +1427,7 @@ c0 -41 -6 -73 -15 -88 -19 -28 -100 -82 -139 -92 l-29 -7 7 -83 c8 -101 3
       // Kesme tek hamlede biter; kaydedilmiş, yarım kalmış bir turu yoktur.
       Kesme: false,
       "Bağla": bagla.durum === "oyunda" && hasGuesses(bagla.tahminler),
-      "Şehirle": hasGuesses(sehirle.guesses) && !sehirle.won && !sehirle.gaveUp,
-      Zibilyon: zibilyon.surum === 1 && typeof zibilyon.token === "string" && zibilyon.bitti !== true
+      "Şehirle": hasGuesses(sehirle.guesses) && !sehirle.won && !sehirle.gaveUp
     };
     // Tüm günlük kayıtlar Türkiye tarihini kullanır; Kesme tek hamlede biter.
     const kesme = readProgress("kesme2-day-" + date);
@@ -1471,8 +1441,7 @@ c0 -41 -6 -73 -15 -88 -19 -28 -100 -82 -139 -92 l-29 -7 7 -83 c8 -101 3
       Tilkile: tilkile.status === "won" || tilkile.status === "lost",
       Kesme: Array.isArray(kesme.cut) && kesme.cut.length === 4,
       "Bağla": bagla.durum === "kazandi" || bagla.durum === "kaybetti",
-      "Şehirle": sehirle.won === true || sehirle.gaveUp === true,
-      Zibilyon: zibilyon.surum === 1 && zibilyon.bitti === true
+      "Şehirle": sehirle.won === true || sehirle.gaveUp === true
     };
     const states = {};
     Object.keys(started).forEach(function (game) {

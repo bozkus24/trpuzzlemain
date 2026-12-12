@@ -4,7 +4,7 @@ Son güncelleme: 25 Ağustos 2026. Proje kuralları için önce `CLAUDE.md` oku.
 
 ## Mevcut durum
 - **Site canlı:** trpuzzle.com Netlify'da, Netlify DNS aktif. 9 ayrı Netlify
-  sitesi: anasayfa (bu repo) + 9 oyun; `/oyun/` yolları netlify.toml proxy'siyle
+  sitesi: anasayfa (bu repo) + 8 oyun; `/oyun/` yolları netlify.toml proxy'siyle
   oyun sitelerine bağlı (site adları `trpuzzle-<oyun>`, adres çubuğu hep
   trpuzzle.com). Oyunlara tıklayınca açıldığı kullanıcı tarafından doğrulandı.
 - Oyun repoları: trpuzzle1(Bağla), 2(Kesme), 3(Şehirle, Vite), 4(Baklava),
