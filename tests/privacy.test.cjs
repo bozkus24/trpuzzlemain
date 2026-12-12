@@ -21,7 +21,10 @@ before(async()=>{
   }else{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fixture);}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+server.address().port;
- browser=await chromium.launch({executablePath:process.env.BROWSER_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ // Tarayıcı: BROWSER_PATH; yoksa Windows'taki Chrome; o da yoksa Playwright'ın kendi Chromium'u (Linux/macOS, CI)
+ const winChrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
+ const exe=process.env.BROWSER_PATH || (fs.existsSync(winChrome) ? winChrome : undefined);
+ browser=await chromium.launch({...(exe ? {executablePath:exe} : {}),headless:true});
 });
 after(async()=>{await browser?.close();await new Promise(r=>server?.close(r));});
 const record=(categories={},extras={})=>({version:2,policy:'2026-10-06',at:Date.now()-1000,expires:Date.now()+86400000,categories:{necessary:true,advertising:false,analytics:false,functionality:false,...categories},...extras});
@@ -128,6 +131,8 @@ test('invalid version, expired/future record and blocked storage fail closed',as
 test('expiry in an open tab resets choices and redisplays the banner',async t=>{
  const e=await setup(t,{saved:record({functionality:true},{expires:Date.now()+800})});
  await e.page.waitForFunction(()=>window.TrPuzzlePrivacy && !TrPuzzlePrivacy.getStatus().categories.functionality);
+ // Kategoriler süre dolar dolmaz kapanır; bant, süre zamanlayıcısı çalışınca (en çok birkaç ms sonra) açılır
+ await e.page.locator('.tp-consent-banner').waitFor({state:'visible',timeout:3000});
  assert.equal(await e.page.locator('.tp-consent-banner').isVisible(),true);
 });
 test('cross-tab withdrawal stops active ads without reloading them',async t=>{
