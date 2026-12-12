@@ -10,8 +10,16 @@ class PublicationTests(unittest.TestCase):
   for name in ['index.html','game.js','words.js','style.css','cevaplar.txt','kelimehavuzu.txt','ads.txt','assets/fonts/font.woff2']:
    self.assertTrue(module.allowed(Path(name)),name)
  def test_all_nine_publications(self):
+  # Her repo önce kendi tools/build_publish.py'siyle derlenir; oyun repoları bu reponun yanında klonlu olmalı
+  # (klasör repo adıyla da açılmış olabilir: trpuzzle5, trpuzzle7). Yanında olmayan repo atlanır.
+  kardes={'harfle':['harfle','trpuzzle5'],'arala':['arala','trpuzzle7']}
   for repo in ['trpuzzlemain','harfle','word500turkce','trpuzzle4','arala','trpuzzle6','trpuzzle3','trpuzzle1','trpuzzle2']:
-   folder=ROOT.parent/repo/'dist'
+   adlar=[a for a in kardes.get(repo,[repo]) if (ROOT.parent/a).is_dir()]
+   if repo=='trpuzzlemain':adlar=[ROOT.name]
+   if not adlar:
+    with self.subTest(repo=repo):self.skipTest(repo+' yanında klonlu değil')
+    continue
+   folder=ROOT.parent/adlar[0]/'dist'
    self.assertTrue((folder/'index.html').is_file(),repo)
    self.assertFalse((folder/'tools').exists(),repo)
    self.assertFalse((folder/'AGENTS.md').exists(),repo)
