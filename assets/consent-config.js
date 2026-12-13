@@ -2,5 +2,5 @@
 window.TrPuzzleConsentConfig = Object.freeze({
   publisherId: 'ca-pub-7993571496408496',
   googleCmpScript: '',
-  analyticsId: '' // Bağımsız analitik hizmeti şu anda etkin değil.
+  analyticsId: 'G-9RWDW5S6PX' // Google Analytics 4; yalnızca analitik izniyle yüklenir.
 });

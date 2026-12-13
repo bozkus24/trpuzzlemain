@@ -8,9 +8,15 @@ OUT = ROOT / 'dist'
 STATIC = {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.xml'}
 SKIP = {'tools','tests','node_modules','dist','.git','.agents','.codex','src','server','netlify'}
 
+# Kök dizindeki görseller kaynak dosyalardır (5 MB logo kaynağı vb.); sayfaların
+# kullandığı görseller assets/ altındadır. Kökten yalnızca bunlar yayına girer.
+ROOT_IMAGES = {'og.png', 'favicon.ico'}
+IMAGE = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.svg'}
+
 def allowed(path):
     if any(part.startswith('.') or part in SKIP for part in path.parts): return False
     if path.name == 'index.src.html': return False
+    if len(path.parts) == 1 and path.suffix.lower() in IMAGE and path.name not in ROOT_IMAGES: return False
     return path.suffix.lower() in STATIC or path.name in {'ads.txt','robots.txt','cevaplar.txt','kelimehavuzu.txt'} or (path.parts[0]=='assets' and path.suffix=='.json')
 
 def headers(directory):
