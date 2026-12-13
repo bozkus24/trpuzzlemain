@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.TrPuzzleConsentState) return;
-  const KEY = 'trpuzzle.consent.v2', POLICY = '2026-10-06', AGE = 180 * 86400000;
+  const KEY = 'trpuzzle.consent.v2', POLICY = '2026-12-13', AGE = 180 * 86400000;
   const OPTIONAL = ['advertising', 'analytics', 'functionality'];
   const memory = new Map();
   const preferenceKeys = new Set([

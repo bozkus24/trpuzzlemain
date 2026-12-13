@@ -92,9 +92,9 @@ Gelecekteki isteğe bağlı betikleri normal `<script src>` olarak eklemeyin:
 
 Kategori `advertising`, `analytics` veya `functionality` olabilir. Etiketler
 tek kez etkinleştirilir. Çalışmış bir kategorinin geri alınması sayfayı yeniler.
-Google Analytics kullanılmıyor; `analyticsId` boştur. Etkinleştirmeden önce
-politika, envanter ve rıza sürümü yenilenmelidir. Google sinyalleri ve reklam
-kişiselleştirmesi Analytics yapılandırmasında ayrıca kapalıdır.
+Google Analytics 4 etkin: `analyticsId` = `G-9RWDW5S6PX` (13 Aralık 2026; rıza sürümü
+`2026-12-13` ile yenilendi, çerez politikasına eklendi). Yalnızca analitik izniyle
+yüklenir; Google sinyalleri ve reklam kişiselleştirmesi `gtag config` içinde kapalıdır.
 
 ## Doğrulama
 

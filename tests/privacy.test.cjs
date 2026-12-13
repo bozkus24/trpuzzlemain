@@ -24,7 +24,7 @@ before(async()=>{
  browser=await chromium.launch({executablePath:process.env.BROWSER_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 });
 after(async()=>{await browser?.close();await new Promise(r=>server?.close(r));});
-const record=(categories={},extras={})=>({version:2,policy:'2026-10-06',at:Date.now()-1000,expires:Date.now()+86400000,categories:{necessary:true,advertising:false,analytics:false,functionality:false,...categories},...extras});
+const record=(categories={},extras={})=>({version:2,policy:'2026-12-13',at:Date.now()-1000,expires:Date.now()+86400000,categories:{necessary:true,advertising:false,analytics:false,functionality:false,...categories},...extras});
 async function setup(t,{saved,blocked=false,configured=false,pathname='/',viewport}={}){
  const context=await browser.newContext({viewport:viewport||{width:1280,height:900}});t.after(()=>context.close());
  const requests=[],errors=[];
@@ -76,7 +76,7 @@ test('manage offers independent choices; Escape and close do not imply consent',
  assert.equal(await e.page.evaluate(()=>localStorage.getItem('trpuzzle.consent.v2')),null);
  await e.click('manage');await e.page.locator('[data-category="analytics"]').check();await e.page.locator('[data-action="save"]').click();
  assert.equal((await e.status()).effective.analytics,true);assert.equal((await e.status()).effective.advertising,false);
- assert.equal(await e.page.evaluate(()=>window.analyticsRuns),1);assert.equal(await e.page.evaluate(()=>window.functionalRuns||0),0);assert.deepEqual(e.requests,[]);
+ assert.equal(await e.page.evaluate(()=>window.analyticsRuns),1);assert.equal(await e.page.evaluate(()=>window.functionalRuns||0),0);assert.deepEqual(e.requests,['https://www.googletagmanager.com/gtag/js?id=G-9RWDW5S6PX']); // analitik izni: yalnızca Google Analytics betiği
 });
 test('functionality writes only with consent, revocation preserves game schemas',async t=>{
  const e=await setup(t);await e.page.evaluate(()=>{TrPuzzlePreferences.setItem('kesme-theme','dark');localStorage.setItem('kesme2-stats','keep');});
@@ -90,7 +90,7 @@ test('functionality writes only with consent, revocation preserves game schemas'
  assert.equal(await e.page.evaluate(()=>localStorage.getItem('kesme2-stats')),'keep');
 });
 test('local accept never substitutes for an unconfigured certified CMP',async t=>{
- const e=await setup(t);await e.click('accept');assert.deepEqual(e.requests,[]);
+ const e=await setup(t);await e.click('accept');assert.deepEqual(e.requests,['https://www.googletagmanager.com/gtag/js?id=G-9RWDW5S6PX']); // reklam betiği yok, yalnızca Analytics
  assert.equal((await e.status()).categories.advertising,true);assert.equal((await e.status()).effective.advertising,false);assert.equal((await e.status()).cmpStatus,'unconfigured');
 });
 test('valid CMP grant loads once; denial, missing disclosure and publisher restrictions keep ads blocked',async t=>{
@@ -128,6 +128,8 @@ test('invalid version, expired/future record and blocked storage fail closed',as
 test('expiry in an open tab resets choices and redisplays the banner',async t=>{
  const e=await setup(t,{saved:record({functionality:true},{expires:Date.now()+800})});
  await e.page.waitForFunction(()=>window.TrPuzzlePrivacy && !TrPuzzlePrivacy.getStatus().categories.functionality);
+ // Durum süre dolunca hemen sıfırlanır; bant bunu izleyen zamanlayıcıyla (~10 ms) açılır.
+ await e.page.locator('.tp-consent-banner').waitFor({state:'visible',timeout:2000});
  assert.equal(await e.page.locator('.tp-consent-banner').isVisible(),true);
 });
 test('cross-tab withdrawal stops active ads without reloading them',async t=>{
